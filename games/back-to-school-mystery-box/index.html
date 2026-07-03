@@ -77,6 +77,13 @@
     font-size:19px;
     line-height:1.3;
     font-weight:700;
+    animation:br-headline-pop .5s ease both;
+  }
+  .br-mystery-game .br-headline-accent{ color:var(--br-color-accent); }
+
+  @keyframes br-headline-pop{
+    from{ opacity:0; transform:scale(.9); }
+    to{ opacity:1; transform:scale(1); }
   }
 
   .br-mystery-game .br-hidden-input{
@@ -95,6 +102,8 @@
   }
 
   .br-mystery-game .br-box{
+    position:relative;
+    overflow:hidden;
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -107,12 +116,56 @@
     cursor:pointer;
     padding:8px 4px;
     transition:opacity .25s ease, transform .25s ease, box-shadow .25s ease;
+    animation:br-box-wiggle 2.6s ease-in-out infinite;
   }
+
+  .br-mystery-game .br-box::before{
+    content:"";
+    position:absolute;
+    top:-14px;
+    right:-14px;
+    width:34px;
+    height:34px;
+    background:rgba(255,255,255,.35);
+    transform:rotate(45deg);
+  }
+  .br-mystery-game .br-box::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:50%;
+    width:10px;
+    height:100%;
+    background:rgba(255,255,255,.18);
+    transform:translateX(-50%);
+  }
+
+  @keyframes br-box-wiggle{
+    0%,100%{ transform:rotate(0deg) translateY(0); }
+    25%{ transform:rotate(-2.5deg) translateY(-1px); }
+    75%{ transform:rotate(2.5deg) translateY(-1px); }
+  }
+
+  .br-mystery-game .br-box-grid .br-box:nth-child(1){ animation-delay:0s; }
+  .br-mystery-game .br-box-grid .br-box:nth-child(2){ animation-delay:.4s; }
+  .br-mystery-game .br-box-grid .br-box:nth-child(3){ animation-delay:.8s; }
+  .br-mystery-game .br-box-grid .br-box:nth-child(4){ animation-delay:1.2s; }
+  .br-mystery-game .br-box-grid .br-box:nth-child(5){ animation-delay:1.6s; }
+
+  .br-mystery-game .br-box-uniforms{  background:linear-gradient(150deg,#0f9b8e,#0c6e64); }
+  .br-mystery-game .br-box-backpacks{ background:linear-gradient(150deg,#e84393,#a52f6b); }
+  .br-mystery-game .br-box-stationery{background:linear-gradient(150deg,#f5a623,#c97c0a); }
+  .br-mystery-game .br-box-shoes{     background:linear-gradient(150deg,#2f80ed,#1b4fa0); }
+  .br-mystery-game .br-box-surprise{  background:linear-gradient(150deg,#ff5a5f,#c81e3a); }
+
+  .br-mystery-game .br-box-icon,
+  .br-mystery-game .br-box-label{ position:relative; z-index:1; }
 
   .br-mystery-game .br-box-icon{ font-size:26px; line-height:1; }
   .br-mystery-game .br-box-label{ font-size:10.5px; font-weight:700; letter-spacing:.02em; }
 
   .br-mystery-game input[type="radio"]:checked ~ .br-box-grid .br-box{
+    animation:none;
     opacity:.45;
     transform:scale(.94);
   }
@@ -127,6 +180,7 @@
   }
 
   .br-mystery-game .br-results{
+    position:relative;
     border-radius:var(--br-radius-md);
     background:#f7f7fa;
     padding:18px 16px;
@@ -137,12 +191,14 @@
   }
 
   .br-mystery-game .br-placeholder-hint{
+    position:relative;
+    z-index:1;
     margin:0;
     font-size:13px;
     color:var(--br-color-muted);
   }
 
-  .br-mystery-game .br-result{ display:none; width:100%; }
+  .br-mystery-game .br-result{ position:relative; z-index:1; display:none; width:100%; }
 
   @keyframes br-result-fade-in{
     from{ opacity:0; transform:translateY(6px); }
@@ -156,6 +212,43 @@
   .br-mystery-game #box-surprise:checked ~ .br-results .br-result-surprise{
     display:block;
     animation:br-result-fade-in .35s ease;
+  }
+
+  .br-mystery-game .br-confetti-burst{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+  }
+  .br-mystery-game .br-confetti-piece{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:7px;
+    height:7px;
+    margin:-3.5px 0 0 -3.5px;
+    border-radius:2px;
+    opacity:0;
+    transform:rotate(calc(var(--i) * 36deg)) translateY(0);
+  }
+  .br-mystery-game .br-confetti-piece:nth-child(5n+1){ background:#ff5a5f; }
+  .br-mystery-game .br-confetti-piece:nth-child(5n+2){ background:#f5a623; }
+  .br-mystery-game .br-confetti-piece:nth-child(5n+3){ background:#2f80ed; }
+  .br-mystery-game .br-confetti-piece:nth-child(5n+4){ background:#0f9b8e; }
+  .br-mystery-game .br-confetti-piece:nth-child(5n+5){ background:#e84393; }
+
+  @keyframes br-confetti-burst{
+    0%{ opacity:1; transform:rotate(calc(var(--i) * 36deg)) translateY(0) scale(1); }
+    100%{ opacity:0; transform:rotate(calc(var(--i) * 36deg)) translateY(-46px) scale(.4); }
+  }
+
+  .br-mystery-game #box-uniforms:checked ~ .br-results .br-confetti-piece,
+  .br-mystery-game #box-backpacks:checked ~ .br-results .br-confetti-piece,
+  .br-mystery-game #box-stationery:checked ~ .br-results .br-confetti-piece,
+  .br-mystery-game #box-shoes:checked ~ .br-results .br-confetti-piece,
+  .br-mystery-game #box-surprise:checked ~ .br-results .br-confetti-piece{
+    animation:br-confetti-burst .7s ease-out forwards;
+    animation-delay:calc(var(--i) * 35ms);
   }
 
   .br-mystery-game input[type="radio"]:checked ~ .br-results .br-placeholder-hint{
@@ -183,14 +276,41 @@
     padding:11px 20px;
     border-radius:999px;
   }
+
+  .br-mystery-game .br-code-badge{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+    margin:0 0 12px;
+    padding:8px 20px;
+    background:#ffffff;
+    border:2px dashed var(--br-color-accent);
+    border-radius:10px;
+  }
+  .br-mystery-game .br-code-badge-label{
+    margin:0;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--br-color-muted);
+  }
+  .br-mystery-game .br-code-badge-value{
+    margin:0;
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:.12em;
+    color:var(--br-color-primary);
+  }
 </style>
 
 <div class="br-card">
   <a class="br-close" data-actiontype="close" aria-label="Close">&times;</a>
 
-  <!-- EDITABLE: eyebrow + headline -->
+  <!-- EDITABLE: eyebrow + headline (keep the <span class="br-headline-accent"> wrapper when editing) -->
   <p class="br-eyebrow">Back to School</p>
-  <h2 class="br-headline">Pick a box, unlock a deal</h2>
+  <h2 class="br-headline">Pick a box, <span class="br-headline-accent">unlock a deal</span></h2>
   <!-- END EDITABLE -->
 
   <input type="radio" name="br-mystery-box" id="box-uniforms" class="br-hidden-input">
@@ -229,38 +349,71 @@
 
     <div class="br-result br-result-uniforms">
       <!-- EDITABLE: uniforms prize -->
-      <p class="br-result-title">15% OFF Uniforms</p>
+      <p class="br-result-title">10% off Uniforms</p>
       <p class="br-result-sub">Kit them out for term-time.</p>
+      <div class="br-code-badge">
+        <p class="br-code-badge-label">USE CODE</p>
+        <p class="br-code-badge-value">TRY10</p>
+      </div>
       <a class="br-cta" data-link="https://www.centrepointonline.com/school-uniforms" data-actiontype="browser">Shop Uniforms</a>
       <!-- END EDITABLE -->
     </div>
     <div class="br-result br-result-backpacks">
       <!-- EDITABLE: backpacks prize -->
-      <p class="br-result-title">20% OFF Backpacks</p>
+      <p class="br-result-title">10% off Backpacks</p>
       <p class="br-result-sub">Fresh bag, fresh start.</p>
+      <div class="br-code-badge">
+        <p class="br-code-badge-label">USE CODE</p>
+        <p class="br-code-badge-value">TRY10</p>
+      </div>
       <a class="br-cta" data-link="https://www.centrepointonline.com/backpacks" data-actiontype="browser">Shop Backpacks</a>
       <!-- END EDITABLE -->
     </div>
     <div class="br-result br-result-stationery">
       <!-- EDITABLE: stationery prize -->
-      <p class="br-result-title">Buy 2 Get 1 Free Stationery</p>
+      <p class="br-result-title">10% off Stationery</p>
       <p class="br-result-sub">Stock up on the essentials.</p>
+      <div class="br-code-badge">
+        <p class="br-code-badge-label">USE CODE</p>
+        <p class="br-code-badge-value">TRY10</p>
+      </div>
       <a class="br-cta" data-link="https://www.centrepointonline.com/stationery" data-actiontype="browser">Shop Stationery</a>
       <!-- END EDITABLE -->
     </div>
     <div class="br-result br-result-shoes">
       <!-- EDITABLE: shoes prize -->
-      <p class="br-result-title">10% OFF School Shoes</p>
+      <p class="br-result-title">10% off School Shoes</p>
       <p class="br-result-sub">Comfy feet, all day long.</p>
+      <div class="br-code-badge">
+        <p class="br-code-badge-label">USE CODE</p>
+        <p class="br-code-badge-value">TRY10</p>
+      </div>
       <a class="br-cta" data-link="https://www.centrepointonline.com/school-shoes" data-actiontype="browser">Shop Shoes</a>
       <!-- END EDITABLE -->
     </div>
     <div class="br-result br-result-surprise">
       <!-- EDITABLE: surprise prize -->
-      <p class="br-result-title">15% OFF Everything School</p>
+      <p class="br-result-title">10% off Everything School</p>
       <p class="br-result-sub">Our full Back to School edit.</p>
+      <div class="br-code-badge">
+        <p class="br-code-badge-label">USE CODE</p>
+        <p class="br-code-badge-value">TRY10</p>
+      </div>
       <a class="br-cta" data-link="https://www.centrepointonline.com/back-to-school" data-actiontype="browser">Shop the Edit</a>
       <!-- END EDITABLE -->
+    </div>
+
+    <div class="br-confetti-burst" aria-hidden="true">
+      <span class="br-confetti-piece" style="--i:0"></span>
+      <span class="br-confetti-piece" style="--i:1"></span>
+      <span class="br-confetti-piece" style="--i:2"></span>
+      <span class="br-confetti-piece" style="--i:3"></span>
+      <span class="br-confetti-piece" style="--i:4"></span>
+      <span class="br-confetti-piece" style="--i:5"></span>
+      <span class="br-confetti-piece" style="--i:6"></span>
+      <span class="br-confetti-piece" style="--i:7"></span>
+      <span class="br-confetti-piece" style="--i:8"></span>
+      <span class="br-confetti-piece" style="--i:9"></span>
     </div>
   </div>
 </div>

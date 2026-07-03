@@ -89,7 +89,7 @@
 
   .br-scratch-game .br-scratch-stage{
     position:relative;
-    height:150px;
+    height:190px;
     border-radius:var(--br-radius-md);
     overflow:hidden;
     margin-bottom:20px;
@@ -169,14 +169,44 @@
     font-size:11px;
     color:var(--br-color-muted);
   }
+
+  .br-scratch-game .br-code-badge{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+    margin:10px 0 0;
+    padding:8px 20px;
+    background:#ffffff;
+    border:2px dashed var(--br-color-accent);
+    border-radius:10px;
+  }
+  .br-scratch-game .br-code-badge-label{
+    margin:0;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--br-color-muted);
+  }
+  .br-scratch-game .br-code-badge-value{
+    margin:0;
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:.12em;
+    color:var(--br-color-primary);
+  }
 </style>
 
 <div class="br-card">
   <a class="br-close" data-actiontype="close" aria-label="Close">&times;</a>
 
+  <!-- DEV NOTE: keep this headline generic — do not reveal the discount % or
+       promo code here. The reveal happens inside the scratch panel below;
+       spoiling it in the eyebrow/headline defeats the mystery. -->
   <!-- EDITABLE: eyebrow + headline -->
   <p class="br-eyebrow">Thanks for your order!</p>
-  <h2 class="br-headline">Scratch the card for a reward on us</h2>
+  <h2 class="br-headline">Scratch the card for a mystery reward</h2>
   <!-- END EDITABLE -->
 
   <input type="checkbox" id="br-scratch-toggle" class="br-hidden-input">
@@ -185,8 +215,12 @@
     <div class="br-prize-panel">
       <!-- EDITABLE: prize copy -->
       <p class="br-prize-label">YOU'VE WON</p>
-      <p class="br-prize-value">10% OFF</p>
+      <p class="br-prize-value">EXTRA 11% OFF</p>
       <p class="br-prize-sub">your next order</p>
+      <div class="br-code-badge">
+        <p class="br-code-badge-label">USE CODE</p>
+        <p class="br-code-badge-value">SCRATCH11</p>
+      </div>
       <!-- END EDITABLE -->
     </div>
 

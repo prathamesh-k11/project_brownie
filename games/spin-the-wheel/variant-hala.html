@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spin the Wheel — Centrepoint Online (Bloomreach In-App Preview)</title>
+<title>Spin the Wheel — Variant: HALA — Centrepoint Online (Bloomreach In-App Preview)</title>
 <style>
   body{margin:0;padding:40px 16px;background:#f2f2f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
 </style>
@@ -18,6 +18,12 @@
   wrapper — Bloomreach forbids those tags). See
   /docs/bloomreach-integration-guide.md before wiring this into a live
   campaign, especially the <style>-tag risk / canary test section.
+
+  This is VARIANT 2 of 2 for Spin the Wheel — it always lands on and
+  reveals code HALA (Free Delivery). The other outcome (code SPIN11, Extra
+  11% off) lives in variant-spin11.html in this same folder. Distribute the
+  two variants via a Bloomreach A/B/n campaign split so different customers
+  genuinely get different prizes — see the integration guide, section 3.
 
   Note on the wheel: the wheel's landing position is DECORATIVE ONLY. Since
   there's no JavaScript, the CSS spin animation always ends on the same
@@ -41,7 +47,7 @@
     --br-color-muted:#767686;
     --br-radius-lg:18px;
     --br-radius-md:12px;
-    --br-final-rotation:1770deg;
+    --br-final-rotation:1650deg;
     max-width:360px;
     margin:0 auto;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -233,6 +239,33 @@
   .br-wheel-game .br-result-title{ margin:0 0 4px; font-size:17px; font-weight:800; }
   .br-wheel-game .br-result-sub{ margin:0 0 12px; font-size:13px; color:var(--br-color-muted); }
 
+  .br-wheel-game .br-code-badge{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+    margin:0 0 12px;
+    padding:8px 20px;
+    background:#ffffff;
+    border:2px dashed var(--br-color-accent);
+    border-radius:10px;
+  }
+  .br-wheel-game .br-code-badge-label{
+    margin:0;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--br-color-muted);
+  }
+  .br-wheel-game .br-code-badge-value{
+    margin:0;
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:.12em;
+    color:var(--br-color-primary);
+  }
+
   .br-wheel-game .br-cta{
     display:inline-block;
     background:var(--br-color-primary);
@@ -265,11 +298,11 @@
     <div class="br-wheel-pointer"></div>
     <div class="br-wheel">
       <!-- EDITABLE: wheel segment labels (decorative — keep the result panel below in sync) -->
-      <span class="br-seg-label" style="--a:0deg"><em>10% OFF</em></span>
+      <span class="br-seg-label" style="--a:0deg"><em>EXTRA 11%</em></span>
       <span class="br-seg-label" style="--a:60deg"><em>TRY AGAIN</em></span>
-      <span class="br-seg-label" style="--a:120deg"><em>FREE SHIP</em></span>
+      <span class="br-seg-label" style="--a:120deg"><em>FREE DELIVERY</em></span>
       <span class="br-seg-label" style="--a:180deg"><em>TRY AGAIN</em></span>
-      <span class="br-seg-label" style="--a:240deg"><em>15% OFF</em></span>
+      <span class="br-seg-label" style="--a:240deg"><em>EXTRA 11%</em></span>
       <span class="br-seg-label" style="--a:300deg"><em>TRY AGAIN</em></span>
       <!-- END EDITABLE -->
       <span class="br-wheel-hub">🎉</span>
@@ -281,9 +314,13 @@
   <div class="br-wheel-result">
     <p class="br-result-placeholder">Tap SPIN to reveal your reward</p>
     <div class="br-result-reveal">
-      <!-- EDITABLE: authoritative prize copy -->
-      <p class="br-result-title">You won 10% OFF!</p>
+      <!-- EDITABLE: authoritative prize copy — keep in sync with --br-final-rotation above (this file lands on the "FREE DELIVERY" segment) -->
+      <p class="br-result-title">You won Free Delivery!</p>
       <p class="br-result-sub">Use it on your next order.</p>
+      <div class="br-code-badge">
+        <p class="br-code-badge-label">USE CODE</p>
+        <p class="br-code-badge-value">HALA</p>
+      </div>
       <a class="br-cta" data-link="https://www.centrepointonline.com/" data-actiontype="browser">Shop Now</a>
       <!-- END EDITABLE -->
     </div>

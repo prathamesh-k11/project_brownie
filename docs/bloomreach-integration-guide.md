@@ -62,19 +62,19 @@ All placeholder URLs in the games (e.g. `centrepointonline.com/school-uniforms`)
 - Before launch, replace the 4 category `data-link` placeholder URLs with your real collection pages, and decide whether to keep the "Surprise Me" 5th box.
 
 **Spin the Wheel**
-- General promotional campaign, same setup pattern as above.
-- Paste the fragment from `games/spin-the-wheel/index.html`.
-- The wheel's landing spot is decorative (see comment in the file) — the prize text customers actually see is the separate result panel underneath. Keep the two in sync when you edit copy.
+- General promotional campaign — but this game ships as **two variant files**, since it has two real prizes (`SPIN11` = Extra 11% off, `HALA` = Free Delivery) and there's no client-side JS to randomize which one a customer sees within a single render.
+- In the scenario, add an **A/B/n variant split** node before the In-App Message action (e.g. 50/50, or whatever weighting you want). In one branch, paste the fragment from `games/spin-the-wheel/variant-spin11.html`; in the other, paste `games/spin-the-wheel/variant-hala.html`.
+- Each variant's wheel always visually lands on the segment matching its own result panel (SPIN11 lands on "EXTRA 11%", HALA lands on "FREE DELIVERY") — the wheel's landing spot is decorative (see comment in each file), the result panel underneath is the authoritative source of the prize. If you ever edit the copy, keep the two in sync within each file.
 
-## 4. Future enhancement: real prize randomization
+## 4. Real prize randomization via campaign variants (now implemented for Spin the Wheel)
 
-All three games ship with **one static placeholder prize** per game (per your choice for this v1) — every customer sees the same result. If you later want different customers to win different prizes with real odds, the recommended pattern (since there's no client-side JS to compute randomness) is:
+Since there's no client-side JS to compute randomness inside a single HTML file, real prize variation across customers has to happen at the **Bloomreach campaign level**, not inside the fragment itself. This is now built and live for Spin the Wheel — see section 3 above:
 
-1. Duplicate the game file 2-3 times, changing only the placeholder prize text/link in each copy (e.g. one copy says "10% OFF", another "Free Shipping", another "Try Again").
-2. In Bloomreach, add an **A/B/n variant split** node in the scenario before the In-App Message action, weighted however you want (e.g. 40/40/20).
+1. Two near-identical files exist (`variant-spin11.html`, `variant-hala.html`), differing only in the wheel's landing rotation and the authoritative result panel's prize text/code.
+2. In Bloomreach, an **A/B/n variant split** node sits in the scenario before the In-App Message action, weighted however you want (e.g. 50/50).
 3. Bloomreach's own traffic-splitting handles the "randomness" — each variant is a fully static, deterministic HTML file, so nothing new needs to be built beyond copy-and-tweak.
 
-This isn't built now since it wasn't part of the v1 scope, but the file structure (one self-contained `index.html` per game) makes it a simple copy-paste exercise later.
+Scratch and Win and the Back to School Mystery Box still ship with **one fixed prize** each (`SCRATCH11`, `TRY10`) — every customer sees the same result. If you later want either of those to offer multiple randomized outcomes too, apply the exact same pattern: duplicate the file, change only the placeholder prize text/link/code in each copy, and add an A/B/n split node in Bloomreach.
 
 ## 5. QA checklist before every launch
 
