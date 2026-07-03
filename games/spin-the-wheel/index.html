@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin the Wheel — Centrepoint Online (Bloomreach In-App Preview)</title>
+<style>
+  body{margin:0;padding:40px 16px;background:#f2f2f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+</style>
+</head>
+<body>
+
+<!--
+  PREVIEW-ONLY WRAPPER: this whole file is dependency-free and safe to open
+  directly in a browser to test the game. Only the region between the
+  BLOOMREACH FRAGMENT markers below is what gets pasted into Bloomreach's
+  In-App Message -> HTML content editor (do not paste the html/head/body
+  wrapper — Bloomreach forbids those tags). See
+  /docs/bloomreach-integration-guide.md before wiring this into a live
+  campaign, especially the <style>-tag risk / canary test section.
+
+  Note on the wheel: the wheel's landing position is DECORATIVE ONLY. Since
+  there's no JavaScript, the CSS spin animation always ends on the same
+  hardcoded angle (--br-final-rotation). The actual prize communicated to
+  the customer is the separate, authoritative "result reveal" panel below
+  the wheel, timed to fade in as the spin finishes. Do not rely on the
+  wheel visually landing pixel-perfectly on a labeled segment across every
+  device/font — treat the segment labels as flavor, and the result panel
+  text as the source of truth.
+-->
+
+<!-- BLOOMREACH FRAGMENT START -->
+<div class="br-wheel-game">
+<style>
+  .br-wheel-game{
+    --br-color-primary:#1b1b3a;
+    --br-color-primary-dark:#12122a;
+    --br-color-accent:#6c5ce7;
+    --br-color-accent-2:#00b894;
+    --br-color-surface:#ffffff;
+    --br-color-muted:#767686;
+    --br-radius-lg:18px;
+    --br-radius-md:12px;
+    --br-final-rotation:1770deg;
+    max-width:360px;
+    margin:0 auto;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:#1b1b3a;
+    box-sizing:border-box;
+  }
+  .br-wheel-game *{ box-sizing:border-box; }
+
+  .br-wheel-game .br-card{
+    position:relative;
+    background:var(--br-color-surface);
+    border-radius:var(--br-radius-lg);
+    padding:28px 20px 24px;
+    text-align:center;
+    box-shadow:0 12px 32px rgba(20,20,50,.18);
+  }
+
+  .br-wheel-game .br-close{
+    position:absolute;
+    top:8px;
+    right:12px;
+    width:28px;
+    height:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--br-color-muted);
+    font-size:20px;
+    text-decoration:none;
+    line-height:1;
+  }
+
+  .br-wheel-game .br-eyebrow{
+    margin:0 0 6px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--br-color-accent);
+  }
+
+  .br-wheel-game .br-headline{
+    margin:0 0 20px;
+    font-size:19px;
+    line-height:1.3;
+    font-weight:700;
+  }
+
+  .br-wheel-game .br-hidden-input{
+    position:absolute;
+    opacity:0;
+    width:1px;
+    height:1px;
+    pointer-events:none;
+  }
+
+  .br-wheel-game .br-wheel-stage{
+    position:relative;
+    width:220px;
+    height:220px;
+    margin:0 auto 20px;
+  }
+
+  .br-wheel-game .br-wheel-pointer{
+    position:absolute;
+    top:-4px;
+    left:50%;
+    transform:translateX(-50%);
+    width:0;
+    height:0;
+    border-left:10px solid transparent;
+    border-right:10px solid transparent;
+    border-top:16px solid var(--br-color-primary-dark);
+    z-index:2;
+  }
+
+  .br-wheel-game .br-wheel{
+    position:relative;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    border:6px solid #fff;
+    box-shadow:0 8px 24px rgba(20,20,50,.25), inset 0 0 0 2px rgba(0,0,0,.06);
+    background:conic-gradient(
+      var(--br-color-accent) 0deg 60deg,
+      var(--br-color-primary) 60deg 120deg,
+      var(--br-color-accent-2) 120deg 180deg,
+      var(--br-color-primary) 180deg 240deg,
+      var(--br-color-accent) 240deg 300deg,
+      var(--br-color-primary) 300deg 360deg
+    );
+    transform:rotate(0deg);
+  }
+
+  .br-wheel-game #br-spin-toggle:checked ~ .br-wheel-stage .br-wheel{
+    animation:br-wheel-spin 3.6s cubic-bezier(.17,.67,.16,1) forwards;
+  }
+
+  @keyframes br-wheel-spin{
+    to{ transform:rotate(var(--br-final-rotation)); }
+  }
+
+  .br-wheel-game .br-seg-label{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:0;
+    height:0;
+    transform:rotate(calc(var(--a) + 30deg));
+  }
+  .br-wheel-game .br-seg-label em{
+    position:absolute;
+    top:-92px;
+    left:-32px;
+    width:64px;
+    font-style:normal;
+    font-size:10px;
+    font-weight:800;
+    color:#fff;
+    text-align:center;
+    line-height:1.2;
+    display:block;
+    transform:rotate(calc(-1 * (var(--a) + 30deg)));
+    text-shadow:0 1px 2px rgba(0,0,0,.25);
+  }
+
+  .br-wheel-game .br-wheel-hub{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);
+  }
+
+  .br-wheel-game .br-spin-btn{
+    display:block;
+    width:140px;
+    margin:0 auto 20px;
+    background:var(--br-color-accent);
+    color:#fff;
+    text-align:center;
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:.05em;
+    padding:13px 16px;
+    border-radius:999px;
+    cursor:pointer;
+  }
+
+  .br-wheel-game #br-spin-toggle:checked ~ .br-spin-btn{
+    opacity:.5;
+    pointer-events:none;
+  }
+
+  .br-wheel-game .br-wheel-result{
+    border-radius:var(--br-radius-md);
+    background:#f7f7fa;
+    padding:16px;
+    min-height:88px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .br-wheel-game .br-result-placeholder{ margin:0; font-size:13px; color:var(--br-color-muted); }
+  .br-wheel-game .br-result-reveal{ display:none; width:100%; }
+
+  @keyframes br-result-fade-in{
+    from{ opacity:0; transform:translateY(6px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .br-wheel-game #br-spin-toggle:checked ~ .br-wheel-result .br-result-reveal{
+    display:block;
+    animation:br-result-fade-in .4s ease 3.2s both;
+  }
+  .br-wheel-game #br-spin-toggle:checked ~ .br-wheel-result .br-result-placeholder{
+    display:none;
+  }
+
+  .br-wheel-game .br-result-title{ margin:0 0 4px; font-size:17px; font-weight:800; }
+  .br-wheel-game .br-result-sub{ margin:0 0 12px; font-size:13px; color:var(--br-color-muted); }
+
+  .br-wheel-game .br-cta{
+    display:inline-block;
+    background:var(--br-color-primary);
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    font-size:14px;
+    padding:11px 20px;
+    border-radius:999px;
+  }
+
+  .br-wheel-game .br-fine-print{
+    margin:14px 0 0;
+    font-size:11px;
+    color:var(--br-color-muted);
+  }
+</style>
+
+<div class="br-card">
+  <a class="br-close" data-actiontype="close" aria-label="Close">&times;</a>
+
+  <!-- EDITABLE: eyebrow + headline -->
+  <p class="br-eyebrow">Spin &amp; Win</p>
+  <h2 class="br-headline">One spin, one reward</h2>
+  <!-- END EDITABLE -->
+
+  <input type="checkbox" id="br-spin-toggle" class="br-hidden-input">
+
+  <div class="br-wheel-stage">
+    <div class="br-wheel-pointer"></div>
+    <div class="br-wheel">
+      <!-- EDITABLE: wheel segment labels (decorative — keep the result panel below in sync) -->
+      <span class="br-seg-label" style="--a:0deg"><em>10% OFF</em></span>
+      <span class="br-seg-label" style="--a:60deg"><em>TRY AGAIN</em></span>
+      <span class="br-seg-label" style="--a:120deg"><em>FREE SHIP</em></span>
+      <span class="br-seg-label" style="--a:180deg"><em>TRY AGAIN</em></span>
+      <span class="br-seg-label" style="--a:240deg"><em>15% OFF</em></span>
+      <span class="br-seg-label" style="--a:300deg"><em>TRY AGAIN</em></span>
+      <!-- END EDITABLE -->
+      <span class="br-wheel-hub">🎉</span>
+    </div>
+  </div>
+
+  <label for="br-spin-toggle" class="br-spin-btn">SPIN</label>
+
+  <div class="br-wheel-result">
+    <p class="br-result-placeholder">Tap SPIN to reveal your reward</p>
+    <div class="br-result-reveal">
+      <!-- EDITABLE: authoritative prize copy -->
+      <p class="br-result-title">You won 10% OFF!</p>
+      <p class="br-result-sub">Use it on your next order.</p>
+      <a class="br-cta" data-link="https://www.centrepointonline.com/" data-actiontype="browser">Shop Now</a>
+      <!-- END EDITABLE -->
+    </div>
+  </div>
+
+  <!-- EDITABLE: fine print -->
+  <p class="br-fine-print">One spin per customer. Valid for 7 days.</p>
+  <!-- END EDITABLE -->
+</div>
+</div>
+<!-- BLOOMREACH FRAGMENT END -->
+
+</body>
+</html>

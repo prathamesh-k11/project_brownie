@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back to School Mystery Box — Centrepoint Online (Bloomreach In-App Preview)</title>
+<style>
+  body{margin:0;padding:40px 16px;background:#f2f2f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+</style>
+</head>
+<body>
+
+<!--
+  PREVIEW-ONLY WRAPPER: this whole file is dependency-free and safe to open
+  directly in a browser to test the game. Only the region between the
+  BLOOMREACH FRAGMENT markers below is what gets pasted into Bloomreach's
+  In-App Message -> HTML content editor (do not paste the html/head/body
+  wrapper — Bloomreach forbids those tags). See
+  /docs/bloomreach-integration-guide.md before wiring this into a live
+  campaign, especially the <style>-tag risk / canary test section.
+-->
+
+<!-- BLOOMREACH FRAGMENT START -->
+<div class="br-mystery-game">
+<style>
+  .br-mystery-game{
+    --br-color-primary:#1b1b3a;
+    --br-color-primary-dark:#12122a;
+    --br-color-accent:#f5a623;
+    --br-color-surface:#ffffff;
+    --br-color-muted:#767686;
+    --br-radius-lg:18px;
+    --br-radius-md:12px;
+    max-width:360px;
+    margin:0 auto;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:#1b1b3a;
+    box-sizing:border-box;
+  }
+  .br-mystery-game *{ box-sizing:border-box; }
+
+  .br-mystery-game .br-card{
+    position:relative;
+    background:var(--br-color-surface);
+    border-radius:var(--br-radius-lg);
+    padding:28px 20px 24px;
+    text-align:center;
+    box-shadow:0 12px 32px rgba(20,20,50,.18);
+  }
+
+  .br-mystery-game .br-close{
+    position:absolute;
+    top:8px;
+    right:12px;
+    width:28px;
+    height:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--br-color-muted);
+    font-size:20px;
+    text-decoration:none;
+    line-height:1;
+  }
+
+  .br-mystery-game .br-eyebrow{
+    margin:0 0 6px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--br-color-accent);
+  }
+
+  .br-mystery-game .br-headline{
+    margin:0 0 18px;
+    font-size:19px;
+    line-height:1.3;
+    font-weight:700;
+  }
+
+  .br-mystery-game .br-hidden-input{
+    position:absolute;
+    opacity:0;
+    width:1px;
+    height:1px;
+    pointer-events:none;
+  }
+
+  .br-mystery-game .br-box-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-bottom:18px;
+  }
+
+  .br-mystery-game .br-box{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    aspect-ratio:1;
+    border-radius:var(--br-radius-md);
+    background:linear-gradient(150deg,var(--br-color-primary),var(--br-color-primary-dark));
+    color:#fff;
+    cursor:pointer;
+    padding:8px 4px;
+    transition:opacity .25s ease, transform .25s ease, box-shadow .25s ease;
+  }
+
+  .br-mystery-game .br-box-icon{ font-size:26px; line-height:1; }
+  .br-mystery-game .br-box-label{ font-size:10.5px; font-weight:700; letter-spacing:.02em; }
+
+  .br-mystery-game input[type="radio"]:checked ~ .br-box-grid .br-box{
+    opacity:.45;
+    transform:scale(.94);
+  }
+  .br-mystery-game #box-uniforms:checked ~ .br-box-grid .br-box-uniforms,
+  .br-mystery-game #box-backpacks:checked ~ .br-box-grid .br-box-backpacks,
+  .br-mystery-game #box-stationery:checked ~ .br-box-grid .br-box-stationery,
+  .br-mystery-game #box-shoes:checked ~ .br-box-grid .br-box-shoes,
+  .br-mystery-game #box-surprise:checked ~ .br-box-grid .br-box-surprise{
+    opacity:1;
+    transform:scale(1.05);
+    box-shadow:0 8px 18px rgba(20,20,50,.28);
+  }
+
+  .br-mystery-game .br-results{
+    border-radius:var(--br-radius-md);
+    background:#f7f7fa;
+    padding:18px 16px;
+    min-height:96px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .br-mystery-game .br-placeholder-hint{
+    margin:0;
+    font-size:13px;
+    color:var(--br-color-muted);
+  }
+
+  .br-mystery-game .br-result{ display:none; width:100%; }
+
+  @keyframes br-result-fade-in{
+    from{ opacity:0; transform:translateY(6px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .br-mystery-game #box-uniforms:checked ~ .br-results .br-result-uniforms,
+  .br-mystery-game #box-backpacks:checked ~ .br-results .br-result-backpacks,
+  .br-mystery-game #box-stationery:checked ~ .br-results .br-result-stationery,
+  .br-mystery-game #box-shoes:checked ~ .br-results .br-result-shoes,
+  .br-mystery-game #box-surprise:checked ~ .br-results .br-result-surprise{
+    display:block;
+    animation:br-result-fade-in .35s ease;
+  }
+
+  .br-mystery-game input[type="radio"]:checked ~ .br-results .br-placeholder-hint{
+    display:none;
+  }
+
+  .br-mystery-game .br-result-title{
+    margin:0 0 4px;
+    font-size:17px;
+    font-weight:800;
+  }
+  .br-mystery-game .br-result-sub{
+    margin:0 0 12px;
+    font-size:13px;
+    color:var(--br-color-muted);
+  }
+
+  .br-mystery-game .br-cta{
+    display:inline-block;
+    background:var(--br-color-accent);
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    font-size:14px;
+    padding:11px 20px;
+    border-radius:999px;
+  }
+</style>
+
+<div class="br-card">
+  <a class="br-close" data-actiontype="close" aria-label="Close">&times;</a>
+
+  <!-- EDITABLE: eyebrow + headline -->
+  <p class="br-eyebrow">Back to School</p>
+  <h2 class="br-headline">Pick a box, unlock a deal</h2>
+  <!-- END EDITABLE -->
+
+  <input type="radio" name="br-mystery-box" id="box-uniforms" class="br-hidden-input">
+  <input type="radio" name="br-mystery-box" id="box-backpacks" class="br-hidden-input">
+  <input type="radio" name="br-mystery-box" id="box-stationery" class="br-hidden-input">
+  <input type="radio" name="br-mystery-box" id="box-shoes" class="br-hidden-input">
+  <input type="radio" name="br-mystery-box" id="box-surprise" class="br-hidden-input">
+
+  <div class="br-box-grid">
+    <!-- EDITABLE: box labels -->
+    <label for="box-uniforms" class="br-box br-box-uniforms">
+      <span class="br-box-icon">👔</span>
+      <span class="br-box-label">Uniforms</span>
+    </label>
+    <label for="box-backpacks" class="br-box br-box-backpacks">
+      <span class="br-box-icon">🎒</span>
+      <span class="br-box-label">Backpacks</span>
+    </label>
+    <label for="box-stationery" class="br-box br-box-stationery">
+      <span class="br-box-icon">✏️</span>
+      <span class="br-box-label">Stationery</span>
+    </label>
+    <label for="box-shoes" class="br-box br-box-shoes">
+      <span class="br-box-icon">👟</span>
+      <span class="br-box-label">Shoes</span>
+    </label>
+    <label for="box-surprise" class="br-box br-box-surprise">
+      <span class="br-box-icon">🎁</span>
+      <span class="br-box-label">Surprise Me</span>
+    </label>
+    <!-- END EDITABLE -->
+  </div>
+
+  <div class="br-results">
+    <p class="br-placeholder-hint">Tap a box above to reveal your deal</p>
+
+    <div class="br-result br-result-uniforms">
+      <!-- EDITABLE: uniforms prize -->
+      <p class="br-result-title">15% OFF Uniforms</p>
+      <p class="br-result-sub">Kit them out for term-time.</p>
+      <a class="br-cta" data-link="https://www.centrepointonline.com/school-uniforms" data-actiontype="browser">Shop Uniforms</a>
+      <!-- END EDITABLE -->
+    </div>
+    <div class="br-result br-result-backpacks">
+      <!-- EDITABLE: backpacks prize -->
+      <p class="br-result-title">20% OFF Backpacks</p>
+      <p class="br-result-sub">Fresh bag, fresh start.</p>
+      <a class="br-cta" data-link="https://www.centrepointonline.com/backpacks" data-actiontype="browser">Shop Backpacks</a>
+      <!-- END EDITABLE -->
+    </div>
+    <div class="br-result br-result-stationery">
+      <!-- EDITABLE: stationery prize -->
+      <p class="br-result-title">Buy 2 Get 1 Free Stationery</p>
+      <p class="br-result-sub">Stock up on the essentials.</p>
+      <a class="br-cta" data-link="https://www.centrepointonline.com/stationery" data-actiontype="browser">Shop Stationery</a>
+      <!-- END EDITABLE -->
+    </div>
+    <div class="br-result br-result-shoes">
+      <!-- EDITABLE: shoes prize -->
+      <p class="br-result-title">10% OFF School Shoes</p>
+      <p class="br-result-sub">Comfy feet, all day long.</p>
+      <a class="br-cta" data-link="https://www.centrepointonline.com/school-shoes" data-actiontype="browser">Shop Shoes</a>
+      <!-- END EDITABLE -->
+    </div>
+    <div class="br-result br-result-surprise">
+      <!-- EDITABLE: surprise prize -->
+      <p class="br-result-title">15% OFF Everything School</p>
+      <p class="br-result-sub">Our full Back to School edit.</p>
+      <a class="br-cta" data-link="https://www.centrepointonline.com/back-to-school" data-actiontype="browser">Shop the Edit</a>
+      <!-- END EDITABLE -->
+    </div>
+  </div>
+</div>
+</div>
+<!-- BLOOMREACH FRAGMENT END -->
+
+</body>
+</html>
